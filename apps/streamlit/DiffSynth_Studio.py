@@ -3,7 +3,8 @@ import streamlit as st
 st.set_page_config(layout="wide")
 # Disable virtual VRAM on windows system
 import torch
-torch.cuda.set_per_process_memory_fraction(0.999, 0)
+if torch.cuda.is_available():
+    torch.cuda.set_per_process_memory_fraction(0.999, 0)
 
 
 st.markdown("""

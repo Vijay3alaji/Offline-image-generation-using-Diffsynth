@@ -85,7 +85,10 @@ def load_model(model_type, model_path):
     if model_key in model_dict:
         return model_dict[model_key]
     model_path = os.path.join(config["model_config"][model_type]["model_folder"], model_path)
-    model_manager = ModelManager()
+    # Default ModelManager targets CUDA; gracefully fall back to CPU-only installs.
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    torch_dtype = torch.float16 if device == "cuda" else torch.float32
+    model_manager = ModelManager(torch_dtype=torch_dtype, device=device)
     if model_type == "HunyuanDiT":
         model_manager.load_models([
             os.path.join(model_path, "clip_text_encoder/pytorch_model.bin"),

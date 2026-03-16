@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv*/
+
+# Local logs/artifacts
+*.log
+smoke_*.jpg
+
+# Downloaded model weights (keep repo lightweight)
+models/**/._____temp/
+models/**/*.safetensors
+models/**/*.ckpt
+models/**/*.pth
+models/**/*.pt
+models/**/*.bin
+models/**/.msc
+models/**/.mv
